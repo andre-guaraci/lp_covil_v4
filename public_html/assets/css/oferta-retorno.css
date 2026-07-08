@@ -1,0 +1,33 @@
+.sucesso-section {
+  background: linear-gradient(180deg, #000 0%, #0b0b0b 100%);
+  color: #f0f0f0;
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.icone-sucesso img {
+  width: 100px;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 10px rgba(212,175,55,0.7));
+}
+
+.titulo-ritual {
+  color: #d4af37;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.texto-intro {
+  font-size: 1.1rem;
+  color: #ddd;
+  margin-bottom: 2rem;
+}
+
+.mensagem-final p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.btn-covil {
+  margin-top: 2.5rem;
+}

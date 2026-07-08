@@ -1,0 +1,135 @@
+/* =========================================================
+   FORM DE LEADS - Covil do Pai Hiago ⚜️
+   Versão com DDI separado (premium clean)
+   ========================================================= */
+
+#lead-capture {
+  background: #0a0a0a;
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px 80px;
+  border-top: 1px solid rgba(240,210,138,0.2);
+}
+
+.form-lead-wrapper {
+  max-width: 460px;
+  margin: 0 auto;
+  background: #000;
+  padding: 35px 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(240,210,138,0.25);
+  box-shadow: 0 0 30px rgba(240,210,138,0.15);
+  position: relative;
+}
+
+#lead-capture h2 {
+  color: #f0d28a;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+#lead-capture p {
+  color: #bbb;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.input-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  color: #c0a04f;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #111;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #f0d28a;
+  background: #0c0c0c;
+  box-shadow: 0 0 12px rgba(240,210,138,0.3);
+}
+
+.input-group select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #f0d28a 50%),
+                    linear-gradient(135deg, #f0d28a 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 2px),
+                       calc(100% - 12px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.input-group select option {
+  background: #000;
+  color: #fff;
+}
+
+#lead-capture .btn-covil {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #b6893c, #d4a24b);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+#lead-capture .btn-covil:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(240,210,138,0.4);
+}
+
+.form-feedback {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.form-feedback.success { color: #6ce47c; }
+.form-feedback.error { color: #ff6b6b; }
+
+.hidden { display: none; }
+
+.input-group-ddi select {
+  font-weight: 600;
+  color: #f0d28a;
+  border: 1px solid rgba(240,210,138,0.3);
+  background: linear-gradient(to bottom, #111 0%, #0a0a0a 100%);
+  border-radius: 8px;
+  text-align-last: center;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.input-group-ddi select:focus {
+  border-color: #f0d28a;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(240,210,138,0.3);
+}
+
+.input-group-ddi option {
+  background: #000;
+  color: #fff;
+}

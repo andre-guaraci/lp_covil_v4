@@ -1,0 +1,139 @@
+// =============================================================
+// COVIL DO PAI HIAGO ⚜️ — Animações Premium (versão segura V4)
+// -------------------------------------------------------------
+// Protege contra erros de elementos inexistentes e mantém
+// animações suaves e comportamentos místicos da V7M.
+// =============================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* === Scroll suave para links internos === */
+  const internalLinks = document.querySelectorAll('a[href^="#"]');
+  if (internalLinks.length > 0) {
+    internalLinks.forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const targetId = anchor.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  }
+
+  /* === Efeito no header ao rolar === */
+  const header = document.querySelector('.site__header');
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  }
+
+  /* === Animação de entrada (fade-in) nos elementos visíveis === */
+  const observerTargets = document.querySelectorAll('.section, .hero__content, .btn');
+  if (observerTargets.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('animate-in');
+      });
+    }, { threshold: 0.2 });
+
+    observerTargets.forEach(el => observer.observe(el));
+  }
+
+  /* === Efeito de pulsar no botão principal === */
+  const mainBtn = document.querySelector('.btn--primary');
+  if (mainBtn) {
+    setTimeout(() => {
+      mainBtn.classList.add('btn-pulse');
+      setTimeout(() => mainBtn.classList.remove('btn-pulse'), 4000);
+    }, 1000);
+  }
+});
+
+// =============================================================
+// FUNÇÃO DE CONTAGEM REGRESSIVA PARA #countdown-timer
+// =============================================================
+
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Defina a data e hora de término da oferta (Ano, Mês-1, Dia, Hora, Minuto, Segundo)
+    // Exemplo: 20 de Dezembro de 2025 às 23:59:59
+    const endDate = new Date(2025, 11, 20, 23, 59, 59).getTime();
+
+    const countdownElement = document.getElementById('countdown-timer');
+    if (!countdownElement) return; // Sai se o elemento não for encontrado
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = endDate - now;
+
+        // Cálculo de tempo
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Formatação (adiciona zero à esquerda se for menor que 10)
+        const format = (n) => n < 10 ? '0' + n : n;
+
+        if (distance < 0) {
+            // Se o tempo acabou
+            clearInterval(timerInterval);
+            countdownElement.innerHTML = "⏳ VAGAS ESGOTADAS. Próxima abertura em breve.";
+            // Você pode adicionar código aqui para desativar os botões de compra, se quiser.
+        } else {
+            // Atualiza o display
+            countdownElement.innerHTML = `
+                ${format(days)}D : ${format(hours)}H : ${format(minutes)}M : ${format(seconds)}S
+            `;
+        }
+    }
+
+    // Atualiza a cada segundo
+    const timerInterval = setInterval(updateCountdown, 1000);
+    updateCountdown(); // Chama a função imediatamente para evitar delay inicial
+});
+
+// Carrega a API do YouTube
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+var player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('vsl-player', {
+        height: '100%',
+        width: '100%',
+        videoId: vslVideoId,
+        playerVars: {
+            'autoplay': 1,
+            'mute': 1,
+            'playsinline': 1,
+            'controls': 1,
+            'rel': 0,
+            'modestbranding': 1
+        },
+        events: {
+            'onReady': onPlayerReady
+        }
+    });
+}
+
+function onPlayerReady(event) {
+    event.target.playVideo();
+    
+    // Quando clicar no overlay, ativa o som
+    document.getElementById('unmute-overlay').addEventListener('click', function() {
+        player.unMute();
+        player.setVolume(100);
+        this.style.display = 'none'; // Esconde o aviso de som
+    });
+}

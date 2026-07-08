@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "PHP Built-in Server (porta 8080)",
+      "runtimeExecutable": "C:/xampp/php/php.exe",
+      "runtimeArgs": ["-S", "localhost:8080", "-t", "public_html"],
+      "port": 8080
+    },
+    {
+      "name": "XAMPP Apache (porta 80)",
+      "runtimeExecutable": "C:/xampp/apache_start.bat",
+      "runtimeArgs": [],
+      "port": 80
+    },
+    {
+      "name": "XAMPP MySQL (porta 3306)",
+      "runtimeExecutable": "C:/xampp/mysql_start.bat",
+      "runtimeArgs": [],
+      "port": 3306
+    }
+  ]
+}

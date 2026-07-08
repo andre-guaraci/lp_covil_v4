@@ -1,0 +1,57 @@
+/* =========================================================
+   HERO — imagem mística com véu preto
+   ========================================================= */
+#hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(60% 60% at 50% 0%, rgba(212,175,55,.08), transparent 70%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 35%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  filter: brightness(0.8);
+}
+
+/* 🔹 Véu preto translúcido */
+.hero-face .veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+  z-index: 2;
+}
+
+/* 🔹 Conteúdo sobreposto ao fundo */
+#hero .container {
+  position: relative;
+  z-index: 3;
+  margin-left: auto;
+  max-width: 60%;
+  text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .hero-face {
+    opacity: 0.4;
+    width: 100%;
+  }
+  #hero .container {
+    max-width: 90%;
+  }
+}

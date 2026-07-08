@@ -1,0 +1,108 @@
+# ============================================
+# .gitignore — Covil do Pai Hiago V4
+# Protege dados sensíveis e arquivos temporários
+# ============================================
+
+# ============== VARIÁVEIS DE AMBIENTE ==============
+.env
+.env.local
+.env.production
+.env.staging
+.env.*.local
+
+# ============== DADOS SENSÍVEIS ==============
+# Credenciais, logs e dados de clientes
+public_html/data/
+public_html/logs/
+leads.csv
+system.log
+*.log
+
+# ============== ARQUIVOS DO SISTEMA ==============
+.DS_Store                 # macOS
+Thumbs.db                 # Windows
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# ============== EDITOR E IDE ==============
+.vscode/settings.json     # Configurações pessoais VS Code
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+.emacs*
+.jshintrc
+.project
+.settings/
+*.iml
+
+# ============== BACKUP E TEMPORÁRIOS ==============
+*.bak
+*.backup
+*~
+.#*
+*.tmp
+*.temp
+*.cache
+*.class
+
+# ============== NODE/NPM (se usar) ==============
+node_modules/
+package-lock.json
+npm-debug.log
+yarn.lock
+
+# ============== COMPOSER (se usar) ==============
+vendor/
+composer.lock
+
+# ============== DEPLOY ==============
+deploy-log.txt
+deploy-errors.log
+.deployignore
+
+# ============== TESTING ==============
+public_html/tests/coverage/
+public_html/tests/temp/
+phpunit.xml
+.phpunit.result.cache
+
+# ============== OS TEMP ==============
+/tmp/
+/temp/
+.cache/
+
+# ============== UPLOADS TEMPORÁRIOS ==============
+# Manter apenas estrutura de pasta, não arquivos
+public_html/uploads/*.jpg
+public_html/uploads/*.png
+public_html/uploads/*.gif
+public_html/uploads/*.pdf
+!uploads/.gitkeep
+
+# ============== ARQUIVOS SENSÍVEIS ==============
+*.pem
+*.key
+*.crt
+ssl_certificates/
+private_keys/
+hostinger-recovery-codes.txt
+
+# ============== CLAUDE CODE (config local de máquina) ==============
+.claude/settings.local.json
+
+# ============== BANCO DE DADOS ==============
+*.db
+*.sqlite
+*.sqlite3
+*.mysql
+
+# ============== CONFIGURAÇÃO LOCAL ==============
+local-config.php
+config.local.php
+settings-local.php

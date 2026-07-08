@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════
+   RESPONSIVE.CSS — Todos os breakpoints
+   Mobile first: base já está nos outros CSS
+   Aqui só evoluímos para tablet e desktop
+═══════════════════════════════════════ */
+
+/* ═══════════════════════════════════════
+   TABLET  ≥ 640px
+═══════════════════════════════════════ */
+@media (min-width: 640px) {
+
+  /* botão inline no tablet+ */
+  .btn-cta { display: inline-block; width: auto; }
+  .hero-cta-wrapper { width: auto; }
+
+  /* padding das seções */
+  #dor, #oque-e, #professor,
+  #modulos, #depoimentos, #objecoes,
+  #bonus, #oferta { padding: 88px 32px; }
+
+  /* grids de 2 colunas */
+  .modulos-grid     { grid-template-columns: 1fr 1fr; }
+  .depoimentos-grid { grid-template-columns: 1fr 1fr; }
+  .bonus-grid       { grid-template-columns: 1fr 1fr; }
+
+  /* caixa de preço mais espaçosa */
+  .preco-box { padding: 52px 44px; }
+}
+
+/* ═══════════════════════════════════════
+   DESKTOP  ≥ 1024px  — aqui mora o brilho
+═══════════════════════════════════════ */
+@media (min-width: 1024px) {
+
+  /* padding generoso */
+  #dor, #oque-e, #professor,
+  #modulos, #depoimentos, #objecoes,
+  #bonus, #oferta { padding: 110px 40px; }
+
+  /* hero: símbolo mais impactante */
+  .hero-symbol { font-size: 90px; letter-spacing: -12px; opacity: .1; }
+
+  /* O QUE É — 2 colunas lado a lado */
+  #oque-e .inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 88px;
+    align-items: start;
+  }
+
+  /* camadas: hover lateral */
+  .camada:hover {
+    background: rgba(201,147,58,.08);
+    border-color: rgba(201,147,58,.3);
+    transform: translateX(6px);
+  }
+
+  /* PROFESSOR — foto + texto */
+  #professor .inner {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr;
+    gap: 72px;
+    align-items: start;
+  }
+  .professor-foto-placeholder {
+    max-width: none; margin: 0; min-height: 380px;
+  }
+ .professor-foto {
+  max-width: 100%; 
+  margin: 0;
+  width: 100%;
+  }
+
+  /* âncora histórica — 3 colunas */
+  .ancora-blocos { grid-template-columns: repeat(3, 1fr); }
+
+  /* módulos hover */
+  .modulo-item:hover { background: #110e08; }
+
+  /* DEPOIMENTOS — 3 colunas */
+  .depoimentos-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* BÔNUS — 3 colunas */
+  .bonus-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* sticky CTA centralizado */
+  .sticky-cta {
+    justify-content: center; gap: 28px;
+    padding: 16px 40px; padding-bottom: 16px;
+  }
+  .sticky-cta .texto { flex: none; }
+}
+
+/* ═══════════════════════════════════════
+   LARGE DESKTOP  ≥ 1280px
+═══════════════════════════════════════ */
+@media (min-width: 1280px) {
+  .camada h4       { font-size: 16px; }
+  .modulo-item h3  { font-size: 18px; }
+  .depoimento p    { font-size: 18px; }
+}

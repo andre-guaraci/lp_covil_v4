@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Covil do Pai Hiago ⚜️ — Preview Redesign</title>
+
+  <!-- Fonts: Cinzel (display) + Cormorant Garamond (corpo) + Barlow Condensed (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* ═══════════════════════════════════════════
+       VARIÁVEIS E RESET
+    ═══════════════════════════════════════════ */
+    :root {
+      --preto:        #080808;
+      --preto-quente: #0d0a05;
+      --branco:       #ede8d8;
+      --cinza:        #b4b4b4;
+      --dourado:      #d4af37;
+      --ouro-claro:   #f6e27a;
+      --ouro-escuro:  #9a7c1f;
+      --vermelho:     #a00;
+
+      --card-bg:    rgba(255,255,255,.025);
+      --card-borda: rgba(212,175,55,.18);
+      --radius:     16px;
+      --shadow:     0 8px 32px rgba(0,0,0,.6);
+
+      --font-display: 'Cinzel', serif;
+      --font-serif:   'Cormorant Garamond', serif;
+      --font-cond:    'Barlow Condensed', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--preto);
+      background-image:
+        radial-gradient(ellipse 150% 55% at 50% -5%, rgba(212,175,55,.10) 0%, transparent 55%),
+        radial-gradient(ellipse 80% 30% at 50% 105%, rgba(212,175,55,.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--branco);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Grain sutil */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .022;
+      pointer-events: none;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════════ */
+    .container {
+      width: min(1100px, 92vw);
+      margin-inline: auto;
+      position: relative; z-index: 1;
+    }
+
+    .section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section--warm {
+      background: linear-gradient(180deg, var(--preto) 0%, var(--preto-quente) 50%, var(--preto) 100%);
+    }
+
+    /* Divisor ornamental */
+    .divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+      margin: 1.2rem auto;
+    }
+
+    .section-label {
+      font-family: var(--font-cond);
+      font-size: .72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--ouro-escuro);
+      display: block;
+      text-align: center;
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #bfb49a;
+      max-width: 600px;
+      margin: 1rem auto 0;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    /* Grid 2 colunas */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════
+       TIPOGRAFIA
+    ═══════════════════════════════════════════ */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: .5px;
+      line-height: 1.15;
+    }
+
+    .highlight {
+      background: linear-gradient(100deg, var(--dourado) 20%, var(--ouro-claro) 50%, var(--dourado) 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      background: rgba(8,8,8,.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212,175,55,.12);
+      transition: border-color .4s ease, background .3s ease;
+      animation: borderPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0%,100% { border-bottom-color: rgba(212,175,55,.10); }
+      50%      { border-bottom-color: rgba(212,175,55,.35); }
+    }
+
+    .navbar.scrolled {
+      background: rgba(8,8,8,.97);
+      box-shadow: 0 4px 20px rgba(0,0,0,.5);
+    }
+
+    .navbar__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: .9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-family: var(--font-display);
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+
+    .navbar__logo img {
+      height: 38px;
+      filter: drop-shadow(0 0 6px rgba(212,175,55,.4));
+    }
+
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-family: var(--font-cond);
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: #ccc;
+      position: relative;
+      transition: color .25s;
+    }
+
+    .navbar__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--dourado);
+      transition: width .3s ease;
+    }
+
+    .navbar__links a:hover { color: var(--ouro-claro); }
+    .navbar__links a:hover::after { width: 100%; }
+
+    .navbar__cta {
+      font-family: var(--font-cond);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--dourado), var(--ouro-claro));
+      color: #000;
+      padding: .5rem 1.2rem;
+      border-radius: 6px;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 0 14px rgba(212,175,55,.25);
+    }
+
+    .navbar__cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(212,175,55,.5);
+    }
+
+    .navbar__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .navbar__toggle span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--branco);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    @media (max-width: 900px) {
+      .navbar__links { display: none; }
+      .navbar__toggle { display: flex; }
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px;
+    }
+
+    .hero__bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+
+    .hero__bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: .45;
+    }
+
+    .hero__overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to bottom, rgba(8,8,8,.2) 0%, rgba(8,8,8,.92) 85%),
+        linear-gradient(to right, rgba(8,8,8,.5) 0%, transparent 60%);
+    }
+
+    /* Partícula dourada — detalhe decorativo */
+    .hero__glow {
+      position: absolute;
+      top: 20%; left: 55%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,175,55,.08) 0%, transparent 70%);
+      pointer-events: none; z-index: 1;
+      animation: floatGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGlow {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-30px, 20px) scale(1.1); }
+    }
+
+    .hero__content {
+      position: relative; z-index: 2;
+      max-width: 880px;
+      padding: 0 1.5rem;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-cond);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--dourado);
+      border: 1px solid rgba(212,175,55,.4);
+      background: rgba(212,175,55,.08);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--branco);
+      text-shadow: 0 4px 20px rgba(0,0,0,.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__sub {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      color: #c5b89a;
+      line-height: 1.8;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,.7);
+    }
+
+    .hero__ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .hero__tags {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-cond);
+      font-size: .82rem;
+      letter-spacing: .5px;
+      padding: .35rem .85rem;
+      border: 1px solid rgba(212,175,55,.25);
+      border-radius: 100px;
+      color: #c5b89a;
+    }
+
+    .tag i { color: var(--dourado); font-size: .75rem; }
+
+    /* ═══════════════════════════════════════════
+       BOTÕES
+    ═══════════════════════════════════════════ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-cond);
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #c9943a 0%, var(--dourado) 40%, var(--ouro-claro) 100%);
+      color: #000;
+      padding: 1rem 2.2rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      box-shadow: 0 0 20px rgba(212,175,55,.25), 0 4px 12px rgba(0,0,0,.4);
+      animation: pulseGold 3.5s ease-in-out infinite;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -80%;
+      width: 50%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent);
+      transform: skewX(-20deg);
+    }
+
+    .btn-primary:hover::before { animation: shineBtn .8s ease forwards; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px rgba(212,175,55,.55), 0 8px 20px rgba(0,0,0,.5);
+    }
+
+    @keyframes shineBtn {
+      from { left: -80%; }
+      to   { left: 130%; }
+    }
+
+    @keyframes pulseGold {
+      0%,100% { box-shadow: 0 0 12px rgba(212,175,55,.25), 0 4px 12px rgba(0,0,0,.4); transform: scale(1); }
+      50%     { box-shadow: 0 0 28px rgba(212,175,55,.45), 0 4px 12px rgba(0,0,0,.4); transform: scale(1.015); }
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-cond);
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--branco);
+      padding: 1rem 2rem;
+      border: 1px solid rgba(212,175,55,.45);
+      border-radius: 8px;
+      transition: background .3s, border-color .3s, box-shadow .3s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212,175,55,.08);
+      border-color: var(--dourado);
+      box-shadow: 0 0 14px rgba(212,175,55,.2);
+    }
+
+    /* ═══════════════════════════════════════════
+       CARDS
+    ═══════════════════════════════════════════ */
+    .card {
+      background: linear-gradient(160deg, rgba(255,255,255,.025) 0%, rgba(212,175,55,.015) 100%);
+      border: 1px solid var(--card-borda);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 4px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(212,175,55,.07);
+      transition: border-color .35s, box-shadow .35s, transform .35s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: rgba(212,175,55,.35);
+      box-shadow: 0 8px 40px rgba(0,0,0,.55), 0 0 28px rgba(212,175,55,.08);
+      transform: translateY(-3px);
+    }
+
+    .card--gold {
+      border-color: rgba(212,175,55,.5);
+      background: linear-gradient(160deg, rgba(212,175,55,.06) 0%, rgba(0,0,0,.2) 100%);
+      box-shadow: 0 0 32px rgba(212,175,55,.15), 0 8px 28px rgba(0,0,0,.5);
+    }
+
+    /* ═══════════════════════════════════════════
+       VSL — VÍDEO
+    ═══════════════════════════════════════════ */
+    .vsl-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212,175,55,.3);
+      box-shadow: 0 0 40px rgba(212,175,55,.1), 0 16px 40px rgba(0,0,0,.6);
+      background: #000;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .vsl-placeholder {
+      position: absolute; inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: linear-gradient(160deg, #0d0a05, #080808);
+    }
+
+    .vsl-play {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--dourado), var(--ouro-claro));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #000;
+      box-shadow: 0 0 30px rgba(212,175,55,.4);
+      animation: pulseGold 2.5s infinite;
+      cursor: pointer;
+    }
+
+    .vsl-label {
+      font-family: var(--font-cond);
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ouro-escuro);
+    }
+
+    /* ═══════════════════════════════════════════
+       BULLETS
+    ═══════════════════════════════════════════ */
+    .bullets { list-style: none; display: grid; gap: 1rem; }
+
+    .bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .bullets li::before {
+      content: '✦';
+      color: var(--dourado);
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: .8rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       DEPOIMENTOS
+    ═══════════════════════════════════════════ */
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .depoimento {
+      background: linear-gradient(160deg, rgba(255,255,255,.025), rgba(212,175,55,.015));
+      border: 1px solid rgba(212,175,55,.15);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .depoimento:hover {
+      border-color: rgba(212,175,55,.35);
+      transform: translateY(-4px);
+    }
+
+    .depoimento__aspas {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--dourado);
+      opacity: .3;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+
+    .depoimento__texto {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #c5b89a;
+    }
+
+    .depoimento__autor {
+      margin-top: 1.2rem;
+      font-family: var(--font-cond);
+      font-size: .78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dourado);
+    }
+
+    .stars { color: var(--dourado); font-size: .85rem; margin-bottom: .75rem; }
+
+    /* ═══════════════════════════════════════════
+       PLANOS
+    ═══════════════════════════════════════════ */
+    .planos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 820px;
+      margin: 3rem auto 0;
+    }
+
+    @media (max-width: 680px) {
+      .planos-grid { grid-template-columns: 1fr; }
+    }
+
+    .plano {
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .plano:hover { transform: translateY(-6px); }
+
+    .plano--destaque {
+      background: linear-gradient(160deg, rgba(212,175,55,.08) 0%, rgba(0,0,0,.3) 100%);
+      border: 2px solid rgba(212,175,55,.5);
+      box-shadow: 0 0 40px rgba(212,175,55,.15), 0 12px 36px rgba(0,0,0,.5);
+    }
+
+    .plano--destaque:hover {
+      box-shadow: 0 0 60px rgba(212,175,55,.25), 0 16px 48px rgba(0,0,0,.6);
+    }
+
+    .plano--simples {
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 4px 24px rgba(0,0,0,.4);
+    }
+
+    /* Aura rotativa no plano destaque */
+    .plano--destaque::before {
+      content: '';
+      position: absolute; inset: -2px;
+      border-radius: inherit;
+      background: conic-gradient(from 0deg, #d4af37, transparent 60%, #d4af37);
+      filter: blur(18px);
+      opacity: .2;
+      z-index: 0;
+      animation: auraRotate 12s linear infinite;
+    }
+
+    .plano--destaque > * { position: relative; z-index: 1; }
+
+    @keyframes auraRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .plano__badge {
+      display: inline-block;
+      font-family: var(--font-cond);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--ouro-claro), var(--dourado));
+      color: #000;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .plano__nome {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dourado);
+      margin-bottom: .5rem;
+    }
+
+    .plano__desc {
+      font-size: .95rem;
+      color: #bfb49a;
+      margin-bottom: 1.5rem;
+    }
+
+    .plano__preco {
+      margin-bottom: 1.5rem;
+    }
+
+    .plano__preco-label {
+      font-family: var(--font-cond);
+      font-size: .75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .plano__valor {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--ouro-claro);
+      line-height: 1.1;
+    }
+
+    .plano__valor span { font-size: 1rem; color: #999; font-weight: 400; }
+
+    .plano__bullets { margin-bottom: 2rem; }
+
+    /* ═══════════════════════════════════════════
+       GARANTIA
+    ═══════════════════════════════════════════ */
+    .garantia-icon {
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, rgba(212,175,55,.15), transparent 70%);
+      border: 1px solid rgba(212,175,55,.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--dourado);
+      margin-bottom: 1.5rem;
+      animation: pulseGold 3s ease-in-out infinite;
+    }
+
+    /* ═══════════════════════════════════════════
+       FAQ ACCORDION
+    ═══════════════════════════════════════════ */
+    .faq-list { max-width: 740px; margin: 3rem auto 0; }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(212,175,55,.1);
+    }
+
+    .faq-item:first-child { border-top: 1px solid rgba(212,175,55,.1); }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--branco);
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: color .25s;
+    }
+
+    .faq-q:hover { color: var(--ouro-claro); }
+
+    .faq-q::after {
+      content: '+';
+      font-family: var(--font-cond);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--dourado);
+      flex-shrink: 0;
+      transition: transform .3s;
+    }
+
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s ease;
+      font-size: 1rem;
+      color: #bfb49a;
+      line-height: 1.8;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 1.4rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       URGÊNCIA / CTA FINAL
+    ═══════════════════════════════════════════ */
+    .urgencia {
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.12), transparent 65%);
+      text-align: center;
+    }
+
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-cond);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: var(--dourado);
+      color: #000;
+      padding: .7rem 1.8rem;
+      border-radius: 8px;
+      margin-bottom: 2.5rem;
+      text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .footer {
+      padding: 3rem 0 2rem;
+      border-top: 1px solid rgba(212,175,55,.1);
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+
+    .footer__logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dourado);
+      margin-bottom: .75rem;
+    }
+
+    .footer__copy {
+      font-family: var(--font-cond);
+      font-size: .8rem;
+      letter-spacing: 1px;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .reveal-left  { opacity: 0; transform: translateX(-28px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+    .reveal-right { opacity: 0; transform: translateX(28px);  transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: none; }
+
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; }
+    .d4 { transition-delay: .32s; }
+    .d5 { transition-delay: .40s; }
+
+    /* Stagger hero */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .s1 { animation: slideUpFade .7s ease both; animation-delay: .15s; }
+    .s2 { animation: slideUpFade .7s ease both; animation-delay: .30s; }
+    .s3 { animation: slideUpFade .7s ease both; animation-delay: .45s; }
+    .s4 { animation: slideUpFade .7s ease both; animation-delay: .60s; }
+    .s5 { animation: slideUpFade .7s ease both; animation-delay: .75s; }
+
+    /* ═══════════════════════════════════════════
+       BOTÃO FLUTUANTE
+    ═══════════════════════════════════════════ */
+    .btn-float {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 9998;
+      background: linear-gradient(135deg, var(--dourado), var(--ouro-claro));
+      color: #000;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 0 20px rgba(212,175,55,.4);
+      animation: pulseGold 3s ease-in-out infinite;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(.8);
+      transition: opacity .3s, visibility .3s, transform .3s;
+    }
+
+    .btn-float.show {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    /* ═══════════════════════════════════════════
+       UTILITÁRIOS
+    ═══════════════════════════════════════════ */
+    .text-gold  { color: var(--dourado); }
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 1rem; }
+    .mt-2 { margin-top: 2rem; }
+    .mt-3 { margin-top: 3rem; }
+
+    body { padding-top: 70px; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo">
+        <img src="public_html/assets/img/logo/logo-covil.png" alt="Covil do Pai Hiago"
+             onerror="this.style.display='none'">
+        <span>Covil do Pai Hiago</span>
+      </a>
+
+      <ul class="navbar__links">
+        <li><a href="#sobre">O Covil</a></li>
+        <li><a href="#para-quem">Para Quem</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <a href="#planos" class="navbar__cta">Quero entrar agora</a>
+
+      <button class="navbar__toggle" id="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg">
+      <img src="public_html/assets/img/rosto-hiago.png"
+           onerror="this.parentElement.style.background='linear-gradient(160deg,#0d0a05,#080808)'"
+           alt="Pai Hiago">
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__glow"></div>
+
+    <div class="hero__content container">
+
+      <div class="hero__badge s1">
+        <i class="fas fa-users"></i>
+        MAIS DE 300 ALUNOS NO CAMINHO DA VERDADE
+      </div>
+
+      <h1 class="hero__title s2">
+        Aprenda Banhos, Firmezas,<br>
+        Feitiços e Oferendas<br>
+        <span class="highlight">Direto com o Pai Hiago.</span>
+      </h1>
+
+      <p class="hero__sub s3">
+        Um espaço <strong>fechado</strong> para quem quer caminhar com proteção,
+        fundamento e resultado. Aqui se aprende com ancestralidade e verdade.
+      </p>
+
+      <div class="hero__ctas s4">
+        <a href="#planos" class="btn-primary">
+          <i class="fas fa-fire"></i> Quero entrar para o Covil agora
+        </a>
+        <a href="#vsl" class="btn-outline">
+          <i class="fas fa-play"></i> Assista ao vídeo
+        </a>
+      </div>
+
+      <div class="hero__tags s5">
+        <span class="tag"><i class="fas fa-video"></i> Aulas Semanais ao VIVO</span>
+        <span class="tag"><i class="fas fa-book-open"></i> Conteúdos Profundos</span>
+        <span class="tag"><i class="fas fa-shield-alt"></i> Grupo de Proteção</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ VSL ═══════════ -->
+  <section class="section section--warm" id="vsl">
+    <div class="container">
+      <div class="reveal text-center">
+        <span class="section-label">Assista antes de decidir</span>
+        <h2 class="section-title">O Caminho da Verdade</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Essa explicação pode virar uma chave.</p>
+      </div>
+
+      <div class="reveal d2 mt-3">
+        <div class="vsl-wrapper">
+          <div class="vsl-placeholder">
+            <div class="vsl-play"><i class="fas fa-play"></i></div>
+            <span class="vsl-label">Clique para reproduzir</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SOBRE O COVIL ═══════════ -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <div class="grid-2">
+
+        <div class="reveal-left">
+          <span class="section-label">O que você vai encontrar</span>
+          <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1.2rem;">
+            O que é o <span class="text-gold">Covil?</span>
+          </h2>
+          <div class="divider" style="margin: 0 0 1.5rem 0;"></div>
+          <p style="color: #bfb49a; margin-bottom: 1.5rem;">
+            O Covil é um espaço fechado e seguro onde você assume as rédeas do seu caminho espiritual.
+          </p>
+          <ul class="bullets">
+            <li><span><strong>Banhos com fundamento real:</strong> Aprenda a manipular as ervas e elementos com propósito.</span></li>
+            <li><span><strong>Oferendas que funcionam:</strong> Saiba o que entregar e por que entregar. Sem enfeites inúteis.</span></li>
+            <li><span><strong>Firmezas e rituais com propósito:</strong> Proteja sua casa e seus caminhos com técnica.</span></li>
+            <li><span><strong>Feitiços de verdade:</strong> Manipulação energética com direcionamento e responsabilidade.</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal-right d1">
+          <div class="card card--gold" style="text-align: center; padding: 3rem 2.5rem;">
+            <div style="font-size: 2.8rem; margin-bottom: 1.2rem;">⚜️</div>
+            <h3 style="font-size: 1.6rem; margin-bottom: 1rem;">
+              Não é só conteúdo.<br>
+              <span class="text-gold">É axé vivo.</span>
+            </h3>
+            <p style="color: #bfb49a; margin-bottom: 2rem;">
+              Dentro do Covil, você caminha com direção. Cada aula é feita para te dar poder de escolha, prática e firmeza.
+            </p>
+            <a href="#planos" class="btn-primary" style="width: 100%; justify-content: center;">
+              Quero essa proteção agora
+            </a>
+            <p style="margin-top: 1rem; font-family: var(--font-cond); font-size: .75rem; letter-spacing: 1px; color: #555; text-transform: uppercase;">
+              <i class="fas fa-users" style="color: var(--dourado);"></i>
+              Junte-se a mais de 300 alunos
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PARA QUEM ═══════════ -->
+  <section class="section section--warm" id="para-quem">
+    <div class="container">
+      <div class="reveal text-center">
+        <span class="section-label">Qualificação</span>
+        <h2 class="section-title">Para quem é o <span class="text-gold">Covil?</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Veja se você se identifica com um desses perfis.</p>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card reveal-left d1">
+          <ul class="bullets">
+            <li><span>Você que <strong>cansou de copiar receita da Internet</strong> sem entender o fundamento por trás.</span></li>
+            <li><span>Você que sente que <strong>precisa de proteção</strong>, direção e firmeza nos seus caminhos agora.</span></li>
+            <li><span>Você que quer aprender <strong>banhos, oferendas e feitiços</strong> que funcionam de verdade.</span></li>
+            <li><span>Você que respeita o sagrado e está pronto para caminhar com <strong>responsabilidade espiritual</strong>.</span></li>
+          </ul>
+        </div>
+
+        <div class="card reveal-right d2" style="display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+          <h3 style="font-size: 1.5rem; color: var(--branco);">Chega de caminhar no escuro.</h3>
+          <p style="color: #bfb49a;">
+            O Covil não é para curiosos que querem brincar de magia. É para quem busca <strong>resultado</strong>.
+          </p>
+          <p style="color: #bfb49a;">
+            Aqui, nós tiramos você da dúvida e te ensinamos a <strong>fazer com as próprias mãos</strong>, sem depender de ninguém para o básico.
+          </p>
+          <p class="text-gold" style="font-family: var(--font-cond); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: .9rem;">
+            <i class="fas fa-check-circle"></i> O conhecimento que liberta.
+          </p>
+          <a href="#planos" class="btn-primary mt-1" style="align-self: flex-start;">
+            Entrar para o Covil
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ DEPOIMENTOS ═══════════ -->
+  <section class="section" id="depoimentos">
+    <div class="container">
+      <div class="reveal text-center">
+        <span class="section-label">Prova social</span>
+        <h2 class="section-title">Quem já está no Covil <span class="text-gold">fala...</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Não acredite apenas na nossa palavra. Veja o que os membros da nossa comunidade estão vivendo.</p>
+      </div>
+
+      <div class="depoimentos-grid">
+
+        <div class="depoimento reveal d1">
+          <div class="stars">★★★★★</div>
+          <div class="depoimento__aspas">"</div>
+          <p class="depoimento__texto">
+            Pai, tô vivendo o melhor mês do ano! Depois do jogo de búzios e das orientações, tudo fluiu no financeiro. Caminhos abertos, energia renovada e muita gratidão!
+          </p>
+          <p class="depoimento__autor">— Mariana S. · Aluna do Covil</p>
+        </div>
+
+        <div class="depoimento reveal d2">
+          <div class="stars">★★★★★</div>
+          <div class="depoimento__aspas">"</div>
+          <p class="depoimento__texto">
+            Depois de 11 meses desempregado, consegui um trabalho sem nem fazer entrevista, só após o banho e a oferenda indicada. Isso não tem explicação!
+          </p>
+          <p class="depoimento__autor">— Carlos Eduardo · Aluno do Covil</p>
+        </div>
+
+        <div class="depoimento reveal d3">
+          <div class="stars">★★★★★</div>
+          <div class="depoimento__aspas">"</div>
+          <p class="depoimento__texto">
+            Sou iniciada há 16 anos e trabalho com entidades. Mesmo assim, aprendi demais no curso do Pai Hiago. É direto, prático e me trouxe uma nova visão da espiritualidade.
+          </p>
+          <p class="depoimento__autor">— Marla · Aluna do Covil</p>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-3 reveal d4">
+        <a href="#planos" class="btn-primary">
+          <i class="fas fa-users"></i> Quero fazer parte dessa comunidade
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PLANOS ═══════════ -->
+  <section class="section section--warm" id="planos">
+    <div class="container">
+      <div class="reveal text-center">
+        <span class="section-label">Acesso ao Covil</span>
+        <h2 class="section-title">Escolha seu <span class="text-gold">caminho</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Comece hoje mesmo. Sem fidelidade, sem burocracia.</p>
+      </div>
+
+      <!-- Banner urgência -->
+      <div class="reveal d1 mt-2" style="background: linear-gradient(135deg, rgba(160,0,0,.25), rgba(212,175,55,.15)); border: 1px solid rgba(212,175,55,.35); border-radius: var(--radius); padding: 1.2rem 1.8rem; text-align: center;">
+        <p style="font-family: var(--font-cond); font-weight: 700; letter-spacing: 1px; font-size: 1rem;">
+          ⚠️ ATENÇÃO — Últimas vagas do ciclo disponíveis!
+        </p>
+        <p style="font-size: .9rem; color: #bbb; margin-top: .3rem;">
+          Quando fechar, o preço aumenta para R$ 127,90/mês
+        </p>
+      </div>
+
+      <div class="planos-grid">
+
+        <!-- Mensal (destaque) -->
+        <div class="plano plano--destaque reveal d2">
+          <div class="plano__badge">🔥 Escolha popular</div>
+          <div class="plano__nome">Mensal</div>
+          <div class="plano__desc">Flexibilidade total para você</div>
+          <div class="plano__preco">
+            <div class="plano__preco-label">Apenas</div>
+            <div class="plano__valor">R$ 89,90 <span>/mês</span></div>
+          </div>
+          <ul class="bullets plano__bullets">
+            <li><span><strong>Acesso Imediato</strong> a todo o conteúdo</span></li>
+            <li><span>Aulas ao vivo toda semana</span></li>
+            <li><span>Sem fidelidade — cancele quando quiser</span></li>
+            <li><span>Grupo exclusivo de alunos incluso</span></li>
+          </ul>
+          <a href="#" class="btn-primary" style="width: 100%; justify-content: center;">
+            Quero entrar agora
+          </a>
+          <p style="text-align: center; font-family: var(--font-cond); font-size: .72rem; letter-spacing: 1px; color: #555; text-transform: uppercase; margin-top: 1rem;">
+            <i class="fas fa-lock" style="color: var(--dourado);"></i> Compra segura e imediata
+          </p>
+        </div>
+
+        <!-- Anual -->
+        <div class="plano plano--simples reveal d3">
+          <div class="plano__nome" style="color: #ccc;">Anual</div>
+          <div class="plano__desc">O compromisso que vale a pena</div>
+          <div class="plano__preco">
+            <div class="plano__preco-label">12x de</div>
+            <div class="plano__valor" style="color: #bbb;">R$ 63,81 <span>/mês</span></div>
+          </div>
+          <p style="font-size: .9rem; color: #666; margin-bottom: 1.5rem;">ou R$ 617,00 à vista</p>
+          <ul class="bullets plano__bullets" style="color: #999;">
+            <li><span>Acesso por 1 ano completo</span></li>
+            <li><span>Prioridade nas aulas ao vivo</span></li>
+            <li><span>Renovação automática</span></li>
+          </ul>
+          <a href="#" class="btn-outline" style="width: 100%; justify-content: center;">
+            Prefiro o Anual
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ GARANTIA ═══════════ -->
+  <section class="section" id="garantia">
+    <div class="container">
+      <div class="reveal text-center">
+        <span class="section-label">Risco zero</span>
+        <h2 class="section-title">Seu Risco é <span class="text-gold">Zero.</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Garantia Incondicional.</p>
+      </div>
+
+      <div class="grid-2 mt-3">
+
+        <div class="card card--gold reveal-left" style="text-align: center; padding: 3rem 2rem;">
+          <div class="garantia-icon" style="margin: 0 auto 1.5rem;">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 style="margin-bottom: 1rem;">7 Dias de Teste Grátis</h3>
+          <p style="color: #bfb49a; line-height: 1.8;">
+            Você tem <strong>7 dias completos</strong> para entrar, assistir às aulas e sentir o axé da nossa comunidade.
+          </p>
+          <p style="color: #bfb49a; margin-top: 1rem;">
+            Se não se identificar com o fundamento, basta um clique.
+            <strong style="color: var(--branco);">Devolvemos 100% do valor.</strong>
+            Sem perguntas e sem letras miúdas.
+          </p>
+        </div>
+
+        <div class="card reveal-right d1" style="display: flex; flex-direction: column; justify-content: space-between; padding: 3rem 2rem;">
+          <div>
+            <div class="garantia-icon">
+              <i class="fas fa-unlock-alt"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem;">Caminho firme é escolha, não prisão.</h3>
+            <p style="color: #bfb49a;">
+              O Covil é um espaço de evolução, não de amarras.
+              <strong style="color: var(--branco);">Você pode sair quando quiser.</strong>
+            </p>
+            <ul class="bullets mt-2">
+              <li><span><strong>Sem Fidelidade:</strong> No plano mensal, você cancela quando desejar.</span></li>
+              <li><span><strong>Transparência Total:</strong> Caminhamos juntos enquanto fizer sentido para você.</span></li>
+            </ul>
+          </div>
+          <a href="#planos" class="btn-primary mt-2" style="justify-content: center;">
+            Começar os 7 Dias Agora
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ÚLTIMA CHAMADA ═══════════ -->
+  <section class="section urgencia" id="final">
+    <div class="container text-center">
+
+      <div class="countdown-box reveal">
+        ⏳ PORTAL FECHA EM: <span id="countdown" style="font-weight: 900;">00:00:00</span>
+      </div>
+
+      <h2 class="section-title reveal d1" style="font-size: clamp(1.8rem, 4.5vw, 3.2rem); max-width: 800px; margin: 0 auto;">
+        Você vai continuar no escuro<br>
+        ou vai <span class="highlight">aprender a firmar de verdade?</span>
+      </h2>
+
+      <p class="section-sub reveal d2" style="margin-top: 1.5rem;">
+        Esta é a sua última chance de entrar neste ciclo. Se você adiar, o preço pode subir e o portal de entrada pode fechar.
+      </p>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem;" class="reveal d3">
+        <a href="#planos" class="btn-primary">
+          <i class="fas fa-fire"></i> Tomar minha decisão agora
+        </a>
+        <a href="#faq" class="btn-outline">Ainda tenho dúvidas</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ FAQ ═══════════ -->
+  <section class="section section--warm" id="faq">
+    <div class="container">
+      <div class="reveal text-center">
+        <span class="section-label">Tire suas dúvidas</span>
+        <h2 class="section-title">Perguntas <span class="text-gold">Frequentes</span></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="faq-list reveal d1">
+
+        <div class="faq-item">
+          <button class="faq-q">Posso entrar a qualquer momento?</button>
+          <div class="faq-a">Sim, o Covil está com as portas abertas. Mas a cada ciclo, novos conteúdos entram — e quanto antes você começar, mais firme você caminha.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">O que vou aprender aqui que não tem no Instagram?</button>
+          <div class="faq-a">Tem coisa que o Instagram não ensina por ser raso ou público demais. No Covil, você aprende com verdade, com firmeza e com Exu presente — fundamentos que só podem ser passados em um ambiente fechado e seguro.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Preciso ser da religião para participar?</button>
+          <div class="faq-a">Não. O Covil é aberto a todos que respeitam a espiritualidade e buscam fundamento real.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Quanto tempo por semana preciso dedicar?</button>
+          <div class="faq-a">Começa com o que você conseguir. Algumas pessoas dedicam 1 hora por semana, outras mais. O importante é a consistência, não a quantidade. Você controla seu ritmo.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Como funciona o cancelamento?</button>
+          <div class="faq-a">O caminho firme é uma escolha, não uma prisão. No plano mensal, você tem flexibilidade total e pode sair quando desejar, sem burocracia.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Qual é a garantia?</button>
+          <div class="faq-a">Você tem 7 dias completos para experimentar tudo. Se em 7 dias não ficar satisfeito, basta avisar e devolvemos 100% do dinheiro. Sem perguntas, sem burocracia.</div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-3 reveal d2">
+        <p style="color: var(--dourado); font-family: var(--font-cond); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;">
+          🚀 As próximas aulas já estão disponíveis. Entre agora e não fique para trás.
+        </p>
+        <a href="#planos" class="btn-primary">
+          Quero garantir minha vaga
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__logo">⚜️ Covil do Pai Hiago</div>
+      <div class="divider"></div>
+      <p class="footer__copy">
+        © 2026 Covil do Pai Hiago · Quimbanda Nagô e Sabedoria Ancestral
+      </p>
+      <p class="footer__copy" style="margin-top: .5rem; font-size: .7rem;">
+        Este site é um preview de redesign gerado para validação visual.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante voltar ao topo -->
+  <button class="btn-float" id="btn-top" aria-label="Voltar ao topo">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+    // ═══════════════════════════════════════
+    //  NAVBAR — scroll behavior
+    // ═══════════════════════════════════════
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ═══════════════════════════════════════
+    //  SCROLL REVEAL — IntersectionObserver
+    // ═══════════════════════════════════════
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
+      .forEach(el => revealObserver.observe(el));
+
+    // ═══════════════════════════════════════
+    //  FAQ — accordion
+    // ═══════════════════════════════════════
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        // Fecha todos
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Abre o primeiro por padrão
+    document.querySelector('.faq-item')?.classList.add('open');
+
+    // ═══════════════════════════════════════
+    //  COUNTDOWN — 24h a partir de agora
+    // ═══════════════════════════════════════
+    (function () {
+      const key = 'covil_deadline';
+      let deadline = localStorage.getItem(key);
+      if (!deadline) {
+        deadline = Date.now() + 24 * 60 * 60 * 1000;
+        localStorage.setItem(key, deadline);
+      }
+
+      const el = document.getElementById('countdown');
+      setInterval(() => {
+        const diff = Math.max(0, deadline - Date.now());
+        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    })();
+
+    // ═══════════════════════════════════════
+    //  BOTÃO FLUTUANTE — voltar ao topo
+    // ═══════════════════════════════════════
+    const btnTop = document.getElementById('btn-top');
+    window.addEventListener('scroll', () => {
+      btnTop.classList.toggle('show', window.scrollY > 400);
+    });
+    btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ═══════════════════════════════════════
+    //  NAVBAR MOBILE TOGGLE
+    // ═══════════════════════════════════════
+    document.getElementById('menu-toggle')?.addEventListener('click', () => {
+      document.querySelector('.navbar__links')?.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

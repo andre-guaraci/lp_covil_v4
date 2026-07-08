@@ -1,0 +1,47 @@
+# =============================================================
+# Covil do Pai Hiago V4 - Proteções e Regras Gerais
+# =============================================================
+
+# Bloqueia acesso direto a arquivos sensíveis
+<FilesMatch "^\\.(env|git|htaccess|htpasswd|ini|log|csv)$">
+  Require all denied
+</FilesMatch>
+
+# Bloqueia listagem de diretórios
+Options -Indexes
+
+# Força HTTPS (ignorado em .local para dev)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} !\.local$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Força SEM www
+RewriteCond %{HTTP_HOST} ^www\.paihiagosalles\.com\.br [NC]
+RewriteRule ^(.*)$ https://paihiagosalles.com.br/$1 [L,R=301]
+
+# Cache control básico para ativos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+</IfModule>
+
+# Compressão GZIP
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Protege diretórios sensíveis via FilesMatch
+# (blocos <Directory> não são permitidos em .htaccess — proteção movida para o VirtualHost)
+<FilesMatch "^(\.env|\.git|\.htpasswd)$">
+  Require all denied
+</FilesMatch>
+

@@ -1,0 +1,148 @@
+/* =============================================================
+   COVIL V4 — animations.css
+   Propósito: entrada de página, scroll-reveal, brilho e overlays
+   Referência: Frontend Aesthetics Cookbook (Anthropic)
+============================================================= */
+
+
+/* ── Entrada de página ───────────────────────────────────── */
+.fade-in {
+    opacity: 0;
+    animation: fadeInPage .8s ease forwards;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* ── Scroll-reveal (ativado por JS via IntersectionObserver) ─ */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .75s cubic-bezier(.22,1,.36,1),
+                transform .75s cubic-bezier(.22,1,.36,1);
+    will-change: opacity, transform;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Variações de delay para stagger */
+.reveal-d1 { transition-delay: .08s; }
+.reveal-d2 { transition-delay: .16s; }
+.reveal-d3 { transition-delay: .24s; }
+.reveal-d4 { transition-delay: .32s; }
+.reveal-d5 { transition-delay: .40s; }
+
+/* Variações de direção */
+.reveal-left  { transform: translateX(-28px); }
+.reveal-right { transform: translateX( 28px); }
+.reveal-scale { transform: scale(.95); }
+
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible { transform: none; }
+
+
+/* ── Glow dourado pulsante ───────────────────────────────── */
+.glow-gold {
+    position: relative;
+}
+
+.glow-gold::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    box-shadow:
+        0 0 18px rgba(212, 175, 55, .30),
+        0 0 36px rgba(212, 175, 55, .14);
+    pointer-events: none;
+    animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { opacity: .4; }
+    to   { opacity: 1; }
+}
+
+
+/* ── Shimmer no texto dourado ────────────────────────────── */
+.text-shimmer {
+    background: linear-gradient(
+        100deg,
+        var(--dourado) 20%,
+        var(--ouro-claro) 45%,
+        var(--dourado) 70%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmerText 3.5s linear infinite;
+}
+
+@keyframes shimmerText {
+    0%   { background-position: 200% center; }
+    100% { background-position:  -200% center; }
+}
+
+
+/* ── Overlay de fumaça suave ─────────────────────────────── */
+.smoke-overlay {
+    position: relative;
+}
+
+.smoke-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        1200px 600px at 50% 0%,
+        rgba(255, 255, 255, .04),
+        transparent 55%
+    );
+    pointer-events: none;
+}
+
+
+/* ── Pulso genérico (box-shadow) ─────────────────────────── */
+.pulse {
+    animation: pulseRing 2.2s infinite;
+}
+
+@keyframes pulseRing {
+    0%   { box-shadow: 0 0 0  0   rgba(212, 175, 55, 0.40); }
+    70%  { box-shadow: 0 0 0 18px rgba(212, 175, 55, 0);    }
+    100% { box-shadow: 0 0 0  0   rgba(212, 175, 55, 0);    }
+}
+
+
+/* ── Linhas de entrada staggered (hero badges, tags) ──────── */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.stagger-1 { animation: slideUpFade .6s ease forwards; animation-delay: .1s; opacity: 0; }
+.stagger-2 { animation: slideUpFade .6s ease forwards; animation-delay: .2s; opacity: 0; }
+.stagger-3 { animation: slideUpFade .6s ease forwards; animation-delay: .3s; opacity: 0; }
+.stagger-4 { animation: slideUpFade .6s ease forwards; animation-delay: .4s; opacity: 0; }
+.stagger-5 { animation: slideUpFade .6s ease forwards; animation-delay: .5s; opacity: 0; }
+.stagger-6 { animation: slideUpFade .6s ease forwards; animation-delay: .6s; opacity: 0; }
+
+
+/* ── Grain / Textura sutil no fundo ─────────────────────── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.022;
+    pointer-events: none;
+    z-index: 0;
+}
